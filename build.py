@@ -232,6 +232,7 @@ def footer():
 <script src="{FLAG}/speedy-widget.js" defer></script>
 <script src="{FLAG}/turbo-search-embed.js" defer></script>
 <script src="{FLAG}/promos-embed.js" defer></script>
+<script src="{FLAG}/speedy-guide.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/overdrive-band.js" defer></script>
 <script src="/ads-stream.js" defer></script>
