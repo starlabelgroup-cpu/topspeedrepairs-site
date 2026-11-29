@@ -118,8 +118,11 @@ def icon(name, size=22):
             f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>')
 
 LOGO_MARK = ('<span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" '
-             'stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
-             '<path d="M12 3.2l6.2 2.1v5c0 4.1-2.6 7-6.2 8.6C8.4 17.3 5.8 14.4 5.8 10.3v-5z"/><path d="M12.5 7.4L9.7 11.9h2l-.8 3.3 3-4.4h-2z" fill="#fff" stroke="none"/></svg></span>')
+             'stroke-linecap="round" aria-hidden="true">'
+             '<path d="M5.99 19.01 A8.5 8.5 0 1 1 18.01 19.01" stroke="#fff" stroke-width="1.9"/>'
+             '<path d="M18.01 6.99 A8.5 8.5 0 0 1 18.01 19.01" stroke="#ED2024" stroke-width="1.9"/>'
+             '<line x1="12" y1="13" x2="17.75" y2="10.68" stroke="#ED2024" stroke-width="1.9"/>'
+             '<circle cx="12" cy="13" r="1.7" fill="#fff" stroke="none"/><circle cx="12" cy="13" r="0.95" fill="#ED2024" stroke="none"/></svg></span>')
 
 # ── Top Speed Overdrive brand band (2026-11-24) ─────────────────
 # First element inside <body> on every generated page, above the
@@ -162,7 +165,7 @@ def nav():
     return f"""
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="/" aria-label="Top Speed Appliance — home"><img class="logo-img" src="/api/img?n=logo-main" alt="Top Speed Appliance — home" width="87" height="58"></a>
+    <a class="logo" href="/" aria-label="Top Speed Repairs — home"><img class="logo-img" src="/api/img?n=logo-main" alt="Top Speed Repairs — home" width="174" height="50"></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/services">Services</a>
       <a href="/cities">Cities</a>
@@ -939,10 +942,12 @@ Sitemap: https://topspeedrepairs.com/sitemap.xml
 """
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-<rect width="48" height="48" rx="10" fill="#0C1B31"/>
-<path fill="#fff" d="M24 5l12.5 4.3v9.6c0 8.1-5.2 14.1-12.5 17.5C16.7 33 11.5 27 11.5 18.9V9.3z"/>
-<path fill="none" stroke="#E94E5C" stroke-width="1.8" d="M24 8.4l9.4 3.2v7.3c0 6.4-4 11.2-9.4 13.9-5.4-2.7-9.4-7.5-9.4-13.9v-7.3z"/>
-<path fill="#0C1B31" d="M25.8 13.5L18.8 24h4.6l-1.4 8 8.4-11.4h-4.7z"/>
+<rect width="48" height="48" rx="10" fill="#060D1D"/>
+<path d="M11.98 38.02 A17 17 0 1 1 36.02 38.02" fill="none" stroke="#D6E0F0" stroke-width="3" stroke-linecap="round"/>
+<path d="M36.02 13.98 A17 17 0 0 1 36.02 38.02" fill="none" stroke="#ED2024" stroke-width="3" stroke-linecap="round"/>
+<line x1="24" y1="26" x2="36.24" y2="21.06" stroke="#ED2024" stroke-width="3" stroke-linecap="round"/>
+<circle cx="24" cy="26" r="3.4" fill="#fff"/>
+<circle cx="24" cy="26" r="1.9" fill="#ED2024"/>
 </svg>
 """
 
