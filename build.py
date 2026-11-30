@@ -14,6 +14,10 @@ BASE = "https://topspeedrepairs.com"
 PHONE = "(844) 460-7038"
 TEL = "tel:+18444607038"
 FLAG = "https://topspeedserviceos.com"
+WA = "https://wa.me/19549317997?text=Hi%20Top%20Speed%20Appliance%2C%20I%20need%20appliance%20repair"
+WA_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+def wa_btn(label="Chat on WhatsApp"):
+    return f'<a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG}{label}</a>' 
 IMG_HERO = "/api/img?n=hero-tech"
 IMG_VAN = "/api/img?n=city-van"
 
@@ -385,6 +389,7 @@ def home():
       <div class="hero-cta">
         <a class="btn btn-primary" href="/book">Book a repair</a>
         <a class="btn btn-ghost" href="{TEL}">Call {PHONE}</a>
+        {wa_btn()}
       </div>
       <div class="chips">
         <span class="chip chip-dark">$99 diagnostic — credited toward your repair</span>
@@ -534,6 +539,7 @@ def book():
       <p>Tell Speedy what's wrong — type it, say it, or snap a photo. Speedy books it in the chat. Same queue, same confirmation.</p>
       <div class="msg msg-user" style="margin:0 0 18px;max-width:100%">My washer won't drain — can you come Thursday?</div>
       <button class="btn btn-navy" data-ask-speedy>Ask Speedy</button>
+      <a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener" style="margin-top:12px">{WA_SVG}Chat on WhatsApp</a>
       <p style="margin-top:16px">Or call <a href="{TEL}" style="font-weight:600;color:var(--ink-900)">{PHONE}</a> — Mon–Fri, 8am–7pm.</p>
     </aside>
   </div>
@@ -574,7 +580,8 @@ def service_page(s):
     <h1 class="h1" style="font-size:clamp(36px,4.6vw,56px)">{s['h1a']}<br><span class="red">{s['h1b']}</span></h1>
     <p class="lede" style="margin-top:20px">{s['blurb']}</p>
     <div class="hero-cta"><a class="btn btn-primary" href="/book?service={s['short']}">Book a repair</a>
-    <a class="btn btn-ghost" href="{TEL}">Call {PHONE}</a></div>
+    <a class="btn btn-ghost" href="{TEL}">Call {PHONE}</a>
+    {wa_btn()}</div>
     <div class="chips">{chips}</div>
   </div>
   <div class="hero-photo"><img src="{s['img']}" alt="{s['alt']}">
@@ -668,6 +675,7 @@ def city_page(c):
     <div class="hero-cta">
       <a class="btn btn-primary" href="/book?city={c['name']}">Book a repair in {c['name']}</a>
       <a class="btn btn-ghost" href="{TEL}">Call {PHONE}</a>
+      {wa_btn()}
     </div>
     <div class="chips">
       <span class="chip chip-dark">$99 diagnostic — credited toward your repair</span>
@@ -746,6 +754,7 @@ def pricing():
   <div style="margin-top:48px;display:flex;gap:14px;flex-wrap:wrap">
     <a class="btn btn-primary" href="/book">Book a repair</a>
     <a class="btn btn-navy" href="{TEL}">Call {PHONE}</a>
+    {wa_btn()}
   </div>
 </div></section>
 {ad_slot("pricing")}
