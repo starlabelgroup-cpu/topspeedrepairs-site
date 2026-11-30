@@ -237,6 +237,7 @@ def footer():
 <script src="{FLAG}/turbo-search-embed.js" defer></script>
 <script src="{FLAG}/promos-embed.js" defer></script>
 <script src="{FLAG}/speedy-guide.js" defer></script>
+<script src="{FLAG}/listings-embed.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 <script src="/assets/js/overdrive-band.js" defer></script>
 <script src="/ads-stream.js" defer></script>
@@ -641,6 +642,7 @@ def services_hub():
 <section class="section"><div class="wrap"><div class="grid-3">{cards}</div></div></section>
 {steps_band(HOME_STEPS)}
 {ad_slot("services")}
+<div data-tsl-listings></div>
 {footer()}"""
     return head("Appliance Services — 9 Flat-Rate Services | Top Speed Appliance",
                 "Refrigerator, washer, dryer, oven, dishwasher, freezer & ice maker, microwave, garbage disposal repair and appliance installation — one flat rate card across 65 cities.",
@@ -721,6 +723,7 @@ def cities_hub():
   <div style="margin-top:56px;display:flex;gap:14px;align-items:center;color:var(--red-600)">{icon("sign", 26)}<a class="btn btn-primary" href="/book">Book a repair</a></div>
 </div></section>
 {ad_slot("cities")}
+<div data-tsl-listings></div>
 {footer()}"""
     return head("Service Areas — 65 Cities in Broward, Palm Beach & Miami-Dade | Top Speed Appliance",
                 "Top Speed Appliance serves 65 cities across Broward (31), Palm Beach (16) and Miami-Dade (18) counties — appliance repair & installation at your door.",
