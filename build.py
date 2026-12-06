@@ -246,12 +246,18 @@ def footer():
 """
 
 ORG_LD = {
-  "@context": "https://schema.org", "@type": "Organization",
-  "name": "Top Speed Appliance LLC", "alternateName": "Top Speed Appliance",
+  "@context": "https://schema.org", "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "name": "Top Speed Appliance", "legalName": "Top Speed Appliance LLC", "alternateName": "Top Speed Appliance",
+  "@id": BASE + "/#organization",
   "url": BASE + "/", "slogan": "The Faster, The Better.",
   "telephone": "+1-844-460-7038", "openingHours": "Mo-Fr 08:00-19:00",
   "areaServed": ["Broward County, FL", "Palm Beach County, FL", "Miami-Dade County, FL"],
   "sameAs": [
+    "https://g.page/r/CcII31xB8cIPEBE/review",
+    "https://topspeedserviceos.com/",
+    "https://www.topspeedappliance.net/",
+    "https://www.appliancepro.net/",
+    "https://pepperlists.com/",
     "https://www.facebook.com/profile.php?id=61596590488055",
     "https://www.instagram.com/rome64220/",
     "https://www.instagram.com/topspeedappliance/",
