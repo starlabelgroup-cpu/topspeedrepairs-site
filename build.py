@@ -236,6 +236,7 @@ def footer():
 <script src="{FLAG}/speedy-widget.js" defer></script>
 <script src="{FLAG}/turbo-search-embed.js" defer></script>
 <script src="{FLAG}/promos-embed.js" defer></script>
+<script>/* P-78/D-23 Speedy Guide restraint: the Guide stays a closed button on load — start every session in the guide's own dismissed state (sg-quiet) so its greeting/insight pops never auto-open over the hero; the Guide button still opens the panel on tap. */try{{sessionStorage.setItem('sg-quiet','1')}}catch(e){{}}</script>
 <script src="{FLAG}/speedy-guide.js" defer></script>
 <script src="{FLAG}/listings-embed.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
