@@ -310,3 +310,41 @@ textarea.input{resize:vertical;min-height:74px}
 .fleet-tile figcaption{font-family:var(--font-h);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-600);margin-top:10px}
 @media(max-width:900px){.fleet-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.fleet-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- P-84 float-pill clearance (phone widths, 2026-12-08) ----------
+   The floating pills are flagship-served embeds (speedy-guide.js .sg-btn,
+   promos-embed.js .tsp-btn, turbo-search-embed.js .tsq-btn, speedy-widget.js
+   .tsw-btn): each hard-codes a fixed bottom corner, and the Guide's dock
+   coordinator stacks Guide above Offers, so at phone widths the resting
+   stack forms a ~134px fixed band across the bottom of the first viewport —
+   exactly where the hero paragraph and the red "Book a repair" CTA sit on
+   first paint (observed 2026-12-07 at 540px: Guide over the hero lede,
+   Offers & Promos over the Book CTA). Padding under the hero cannot lift
+   first-paint content out of a fixed band, so at <=760px this site's CSS
+   (a) re-docks the stack into ONE compact bottom row (two rows under
+   500px), labels complete, every pill present and tappable, panels opening
+   above the row, and (b) lifts the hero copy with tighter top spacing and
+   gives the hero bottom scroll clearance. The !important flags are required:
+   the embeds inject their styles after this sheet and the Guide dock
+   coordinator writes inline bottom offsets at runtime. The inline sg-quiet
+   preset in the footer template is untouched. */
+@media (max-width:760px){
+  .ts-road{height:24px}
+  .hero-copy{padding-top:24px;padding-bottom:120px}
+  .hero-copy .lede{margin-top:14px!important}
+  .hero-cta{margin:20px 0 18px}
+  .hero-cta .btn{padding-top:11px;padding-bottom:11px}
+  .city-hero-in{padding-top:64px;padding-bottom:120px}
+  .tsp-btn{left:12px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;transform:none!important}
+  .sg-btn{left:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important}
+  .tsw-btn{right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:10px 16px!important}
+  .tsq-btn{right:12px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important}
+  .tsp-panel{left:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
+  .sg-card{left:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+  .tsq-panel{right:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (min-width:560px) and (max-width:760px){
+  .tsp-btn{left:112px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+  .tsq-btn{right:150px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
+  .tsp-panel,.sg-card,.tsq-panel{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+}
