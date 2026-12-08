@@ -1,5 +1,18 @@
 /* Top Speed — premium site · shared UI behavior */
 (function () {
+  /* PT-238 referral capture (D-24 fix, 2026-12-08): a referral code
+     arriving on ANY page (share links use ?c=, some surfaces use
+     ?ref=) is held in sessionStorage under the standard key the
+     booking form reads, so the referrer is credited wherever the
+     visitor lands. Mirrors the flagship's attribution-capture.js
+     semantics exactly: format-validated, session-scoped, best-effort. */
+  try {
+    var refParams = new URLSearchParams(location.search || '');
+    var refCode = refParams.get('c') || refParams.get('ref');
+    if (refCode && /^[A-Za-z0-9_-]{4,32}$/.test(refCode)) {
+      sessionStorage.setItem('tsos_referral_code', refCode);
+    }
+  } catch (e) { /* private mode: capture is best-effort */ }
   var burger = document.querySelector('[data-burger]');
   var nav = document.querySelector('.nav');
   if (burger && nav) {

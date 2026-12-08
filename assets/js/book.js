@@ -231,7 +231,7 @@
       if (qs.get(k)) payload[k] = qs.get(k);
     });
     try {
-      var rc = sessionStorage.getItem('tsos_ref_code');
+      var rc = sessionStorage.getItem('tsos_referral_code');
       if (rc) payload.referralCode = rc;
     } catch (err) { /* private mode */ }
 
