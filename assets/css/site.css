@@ -357,13 +357,13 @@ textarea.input{resize:vertical;min-height:74px}
   .hero-cta .btn{padding-top:11px;padding-bottom:11px}
   .city-hero .display{font-size:34px}
   .city-hero-in{padding-top:40px;padding-bottom:120px}
-  .tsp-btn{left:12px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;transform:none!important}
+  .tsp-btn{left:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;transform:none!important}
   .sg-btn{left:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important}
   .tsw-btn{right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:10px 16px!important}
-  .tsq-btn{right:12px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important}
-  .tsp-panel{left:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
-  .sg-card{left:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
-  .tsq-panel{right:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+  .tsq-btn{right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important}
+  .tsp-panel{left:12px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important;transform:none!important}
+  .sg-card{left:12px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+  .tsq-panel{right:12px!important;bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
 }
 @media (min-width:480px) and (max-width:760px){
   /* D-28: ONE compact row — Guide | Offers & Promos || Turbo Search |
@@ -374,4 +374,24 @@ textarea.input{resize:vertical;min-height:74px}
   .tsq-btn{right:140px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:8px 11px!important;font-size:12.5px!important}
   .tsw-btn{padding:9px 13px!important;font-size:13px!important}
   .tsp-panel,.sg-card,.tsq-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:479px){
+  /* D-28 ROUND 2 (2026-12-08): the 11:52 device proof STILL showed
+     two rows — because its CSS viewport is under 480px (540 device
+     px at DPR > 1), so the 480–760 one-row block above never matched
+     and the ≤760 block's old two-row positions (Offers/Turbo at
+     bottom:56 over Guide/Speedy at bottom:10) governed. Round 2:
+     the ≤760 block now carries the ONE-ROW baseline at every phone
+     width (all four pills at bottom:10, panels at bottom:58), the
+     480–760 block keeps the roomier offsets, and this tier shrinks
+     the row to fit ~340–479px — icons and the Offers dot hidden,
+     10.5px labels, tighter offsets. Desktop untouched. */
+  .sg-btn{left:6px!important;padding:7px 8px!important;font-size:10.5px!important;gap:5px!important}
+  .sg-btn svg{display:none!important}
+  .tsp-btn{left:54px!important;padding:7px 8px!important;font-size:10.5px!important;gap:5px!important}
+  .tsp-btn .tsp-dot{display:none!important}
+  .tsq-btn{right:92px!important;padding:7px 8px!important;font-size:10.5px!important;gap:5px!important}
+  .tsq-btn svg{display:none!important}
+  .tsw-btn{right:6px!important;padding:7px 9px!important;font-size:10.5px!important;gap:5px!important}
+  .tsw-btn svg{display:none!important}
 }
