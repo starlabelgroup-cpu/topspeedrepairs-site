@@ -329,12 +329,34 @@ textarea.input{resize:vertical;min-height:74px}
    coordinator writes inline bottom offsets at runtime. The inline sg-quiet
    preset in the footer template is untouched. */
 @media (max-width:760px){
-  .ts-road{height:24px}
-  .hero-copy{padding-top:24px;padding-bottom:120px}
-  .hero-copy .lede{margin-top:14px!important}
-  .hero-cta{margin:20px 0 18px}
+  /* D-28 (2026-12-08): the P-84 two-row dock still let the band reach
+     the hero CTA on first paint — device proof 11:35 at 540px showed
+     Offers & Promos over the top half of the red "Book a repair"
+     button. Mechanism change instead of another nudge: (1) compress
+     the whole stack above the CTA at phone widths — Overdrive header
+     (smaller gauge, tighter rows), shorter nav, smaller headline,
+     tighter lede/CTA spacing — so the hero buttons end ~85px higher
+     on the first screen; (2) from 480px up the pill band collapses
+     to ONE row (480–760 block below), halving the band height the
+     CTA has to clear. Under 480px the two-row dock stays, with the
+     same stack compression helping. .ts-header-scoped selectors are
+     used for the Overdrive band because overdrive.css loads after
+     this sheet; hero padding-top takes !important to beat the
+     service heroes' inline padding. Desktop is untouched. */
+  .ts-header .ts-road{height:24px}
+  .ts-header .ts-top{padding-top:8px;padding-bottom:8px}
+  .ts-header .ts-gauge{width:64px}
+  .ts-header .ts-bottom{padding-top:8px;padding-bottom:8px}
+  .ts-header .ts-bottom button,.ts-header .ts-bottom a{padding-top:9px;padding-bottom:9px}
+  .nav-in{height:64px}
+  .hero-copy{padding-top:12px!important;padding-bottom:120px}
+  .eyebrow{margin-bottom:8px}
+  .h1{font-size:32px;line-height:1.04}
+  .hero-copy .lede{margin-top:10px!important;font-size:16.5px;line-height:1.55}
+  .hero-cta{margin:14px 0 16px}
   .hero-cta .btn{padding-top:11px;padding-bottom:11px}
-  .city-hero-in{padding-top:64px;padding-bottom:120px}
+  .city-hero .display{font-size:34px}
+  .city-hero-in{padding-top:40px;padding-bottom:120px}
   .tsp-btn{left:12px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important;transform:none!important}
   .sg-btn{left:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:9px 14px!important}
   .tsw-btn{right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:10px 16px!important}
@@ -343,8 +365,13 @@ textarea.input{resize:vertical;min-height:74px}
   .sg-card{left:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
   .tsq-panel{right:12px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
 }
-@media (min-width:560px) and (max-width:760px){
-  .tsp-btn{left:112px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
-  .tsq-btn{right:150px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}
-  .tsp-panel,.sg-card,.tsq-panel{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:480px) and (max-width:760px){
+  /* D-28: ONE compact row — Guide | Offers & Promos || Turbo Search |
+     Ask Speedy — band top edge sits ~47px above the viewport bottom,
+     clear of the compressed hero CTA at rest. Panels open above it. */
+  .sg-btn{padding:8px 11px!important;font-size:12.5px!important}
+  .tsp-btn{left:104px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:8px 11px!important;font-size:12.5px!important}
+  .tsq-btn{right:140px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:8px 11px!important;font-size:12.5px!important}
+  .tsw-btn{padding:9px 13px!important;font-size:13px!important}
+  .tsp-panel,.sg-card,.tsq-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
 }
