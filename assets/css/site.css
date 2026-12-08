@@ -375,6 +375,24 @@ textarea.input{resize:vertical;min-height:74px}
   .tsw-btn{padding:9px 13px!important;font-size:13px!important}
   .tsp-panel,.sg-card,.tsq-panel{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
 }
+@media (max-width:760px){
+  /* D-28 ROUND 3 (2026-12-08): the one-row band now passes, but the
+     12:39 device proof showed the hero's last line still ending
+     ~one line too low — the "$99 diagnostic — credited toward your
+     repair" chip wraps to two lines at phone widths and the band
+     covered line 2 ("repair"). The final lift is pure stack
+     compression above the chips, ~30px total, inside this same
+     <=760 tier so the <=479 one-row tier gets it too: hero-copy
+     top padding 12px -> 0, eyebrow margin 8px -> 6px, lede top
+     margin 10px -> 6px, hero CTA margins 14/16px -> 10/8px. The
+     chips row — and the full two-line $99 chip with it — ends
+     ~30px higher at rest, clear of the band. Band untouched,
+     buttons untouched, copy untouched, desktop untouched. */
+  .hero-copy{padding-top:0!important}
+  .eyebrow{margin-bottom:6px}
+  .hero-copy .lede{margin-top:6px!important}
+  .hero-cta{margin:10px 0 8px}
+}
 @media (max-width:479px){
   /* D-28 ROUND 2 (2026-12-08): the 11:52 device proof STILL showed
      two rows — because its CSS viewport is under 480px (540 device
