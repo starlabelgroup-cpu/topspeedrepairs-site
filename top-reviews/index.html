@@ -96,7 +96,6 @@
       <div class="tsx-stat"><div class="big" id="statRewards">—</div><div class="lbl">Thank-you credits issued</div></div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-      <a class="btn btn-primary hidden" id="googleBtn" href="#" target="_blank" rel="noopener" style="display:none">Review us on Google</a>
       <a class="btn" href="/track" style="background:#eef3fb;color:var(--navy-950)">Track My Tech</a>
     </div>
     <div id="reviewList"></div>
@@ -122,11 +121,6 @@ const starStr = (n) => { const f = Math.round(Number(n) || 0); return '★★★
     document.getElementById('statStars').textContent = pr.average != null ? starStr(pr.average) : '';
     document.getElementById('statCount').textContent = pr.count != null ? String(pr.count) : '—';
     document.getElementById('statRewards').textContent = d.rewards && d.rewards.issuedCount != null ? String(d.rewards.issuedCount) : '—';
-    if (d.google && d.google.reviewUrl) {
-      const b = document.getElementById('googleBtn');
-      b.href = d.google.reviewUrl;
-      b.style.display = '';
-    }
   } catch (e) {}
   try {
     const res = await fetch(API + '/pepper-lists/reviews/public');
