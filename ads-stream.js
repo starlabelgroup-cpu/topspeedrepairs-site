@@ -74,7 +74,10 @@
         '<img src="' + esc(ad.imageUrl) + '" alt="' + esc(ad.imageAlt || ad.title || 'Top Speed Appliance') + '"' +
         (ad.width ? ' width="' + esc(ad.width) + '"' : '') + (ad.height ? ' height="' + esc(ad.height) + '"' : '') +
         ' loading="lazy" style="display:block;width:100%;height:auto" />' +
-        '<span style="position:absolute;left:12px;bottom:12px;background:rgba(6,16,32,.82);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px">' + esc(ad.ctaText || 'Book a repair') + ' →</span>';
+        /* P-119/D-95: CTA pill in static flow below the creative (was
+           position:absolute bottom-left, covering the card footer line
+           e.g. "PEPPER · TOPSPEEDSERVICEOS.COM" on the Turbo card). */
+        '<span style="display:inline-block;margin:12px;background:rgba(6,16,32,.82);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px">' + esc(ad.ctaText || 'Book a repair') + ' →</span>';
     } else {
       box.innerHTML = '';
       return;

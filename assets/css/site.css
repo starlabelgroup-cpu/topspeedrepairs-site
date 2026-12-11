@@ -258,6 +258,14 @@ textarea.input{resize:vertical;min-height:74px}
 .footer-bottom{border-top:1px solid rgba(215,227,240,.12);margin-top:52px;padding:22px 0 14px;font-size:13.5px;color:var(--ink-400);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .footer-bottom a{color:var(--steel)}
+/* P-119/D-95 disposition: the ~130px band below the footer is the fleet
+   dock spacer (#tsDockSpacer, injected by speedy-guide.js) reserving
+   end-of-scroll clearance so footer links rest clear of the floating
+   pill dock. Keep the clearance (trimming it re-buries the footer under
+   the pills); paint it footer-navy so it reads as footer, not a white
+   band. Corrects the P-115 note above: a dock spacer does exist at
+   runtime, injected by the embed, transparent over the paper body bg. */
+#tsDockSpacer{background:var(--navy-950)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
