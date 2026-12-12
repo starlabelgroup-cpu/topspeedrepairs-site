@@ -427,3 +427,21 @@ textarea.input{resize:vertical;min-height:74px}
    padding. Specificity beats the injected .tsiq-footlink rule. */
 .footer .tsiq-footlink{display:block;max-width:1200px;margin:0 auto;padding:6px 24px 30px;color:#fff;font-size:14px;font-weight:600;text-decoration:underline}
 .footer .tsiq-footlink:hover{color:var(--ice)}
+
+/* P-126 (2026-12-12) D-100 desktop float-pill / hero-headline clearance:
+   Guide + Offers & Promos pills stack bottom-left (~150px band). Extra
+   hero bottom padding + tighter top padding lifts the centered hero
+   copy so the headline's last line ends above the pill stack at
+   desktop heights, and gives scroll clearance under the hero.
+   Headline max-width keeps the last line inside the copy column.
+   Spacing only — copy, prices, logos, pill labels/positions unchanged. */
+@media (min-width:761px){
+  .hero-copy{padding-top:40px;padding-bottom:220px}
+  .hero .h1{max-width:16ch}
+  .page-hero{padding-bottom:190px}
+  .city-hero-in{padding-bottom:190px}
+}
+@media (max-width:760px){
+  .hero-copy{padding-bottom:150px}
+  .hero .h1{max-width:100%}
+}
