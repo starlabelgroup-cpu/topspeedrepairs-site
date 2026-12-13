@@ -445,3 +445,26 @@ textarea.input{resize:vertical;min-height:74px}
   .hero-copy{padding-bottom:150px}
   .hero .h1{max-width:100%}
 }
+
+/* P-135/P-138 (2026-12-13) D-114a/D-119a: hero subheadline clearance +
+   full contrast, template-level (this sheet is linked by build.py's head
+   template, so every generated page inherits it). Lede was --ink-600 on
+   navy (faded); now white at full opacity on every dark hero. Desktop
+   hero copy lifted (top padding 40->10, lede/eyebrow margins tightened,
+   ~48px) so the fixed Offers & Promos pill stack covers no subcopy at
+   short desktop heights; bottom padding kept/grown for scroll clearance.
+   Mobile keeps the one-row pill dock, with extra hero bottom clearance.
+   Spacing/color only — copy, prices, logos, pill positions unchanged. */
+.hero .lede,.page-hero .lede,.city-hero .lede,.on-dark .lede{color:#fff;opacity:1}
+@media (min-width:761px){
+  .hero-copy{padding-top:10px!important;padding-bottom:240px}
+  .hero-copy .eyebrow{margin-bottom:8px}
+  .hero-copy .lede{margin-top:10px!important}
+  .page-hero{padding-top:40px}
+  .city-hero-in{padding-top:84px}
+}
+@media (max-width:760px){
+  .hero-copy{padding-bottom:190px}
+  .page-hero{padding-bottom:170px}
+  .city-hero-in{padding-bottom:170px}
+}
