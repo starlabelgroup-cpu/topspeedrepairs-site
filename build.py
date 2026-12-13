@@ -142,6 +142,8 @@ def head(title, desc, path, ld=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060D1D">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{BASE}{path}">
