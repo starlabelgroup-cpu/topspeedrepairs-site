@@ -468,3 +468,8 @@ textarea.input{resize:vertical;min-height:74px}
   .page-hero{padding-bottom:170px}
   .city-hero-in{padding-bottom:170px}
 }
+
+/* P-147 D-134 Fly/Stream circle nav clearance (CSS only): reserve right-hand space in the top nav row so the fixed red Fly/Stream circle never overlaps nav links */
+.nav-in{padding-right:92px;box-sizing:border-box}
+.nav-links{flex-wrap:wrap;row-gap:6px;min-width:0}
+@media(max-width:760px){.nav-in{padding-right:76px}}
