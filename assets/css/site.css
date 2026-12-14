@@ -473,3 +473,21 @@ textarea.input{resize:vertical;min-height:74px}
 .nav-in{padding-right:92px;box-sizing:border-box}
 .nav-links{flex-wrap:wrap;row-gap:6px;min-width:0}
 @media(max-width:760px){.nav-in{padding-right:76px}}
+
+/* P-149 APR-20261214-043 Leg C D-149/D-151/D-135-residual topspeedrepairs
+   (CSS only, no copy/price/logo): header phone one line (nav links wrap
+   instead of squeezing nav-right), eyebrow full contrast on navy + paper,
+   MORE FROM TOP SPEED rail wraps unclipped with no horizontal scrollbar
+   or black void clipping Appliance Plus. */
+.nav-right{flex:none}
+.nav-phone{white-space:nowrap;flex:none}
+.nav-in{gap:18px}
+.nav-links{flex:1 1 auto;min-width:0;gap:14px 22px;margin-left:10px}
+.nav-links a{white-space:nowrap;flex:none}
+.eyebrow{color:#a61e2e;font-weight:700}
+.hero .eyebrow,.on-dark .eyebrow{color:#ffa4ad;font-weight:700}
+.rate-panel .eyebrow,.visit-card .eyebrow{color:#8c1d2c;font-weight:700}
+[data-promo-7]>div:last-child{flex-wrap:wrap!important;overflow-x:visible!important;overflow-y:visible!important}
+[data-promo-7] a[data-promo-brand]{flex:1 1 150px!important;min-width:0!important}
+#data-adstream-live-player{max-height:none!important;overflow-y:visible!important;overflow-x:hidden!important}
+[data-fly-rotation]>div{max-height:none!important;overflow:visible!important}
