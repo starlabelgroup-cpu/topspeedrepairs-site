@@ -491,3 +491,17 @@ textarea.input{resize:vertical;min-height:74px}
 [data-promo-7] a[data-promo-brand]{flex:1 1 150px!important;min-width:0!important}
 #data-adstream-live-player{max-height:none!important;overflow-y:visible!important;overflow-x:hidden!important}
 [data-fly-rotation]>div{max-height:none!important;overflow:visible!important}
+
+/* P-153/D-156 APR-20261215-023 repairs header clearance (CSS only, no
+   copy/price/logo, dropdown interface untouched): the sticky nav row
+   was fixed at height:74px while the wrapped nav links (incl. the
+   Fly Stream pill) need two rows, so the second row was sliced by /
+   painted over the checker + hero H1 when scrolled. Let the nav row
+   grow to fit its wrapped links (74px floor kept) so the whole
+   header is one solid bar and nothing overlaps the H1 or cards;
+   anchored sections clear the taller sticky header. */
+@media(min-width:1021px){
+  .nav-in{height:auto;min-height:74px;padding-top:10px;padding-bottom:10px}
+  .nav-links{align-content:center}
+  body [id]{scroll-margin-top:132px}
+}
