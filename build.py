@@ -195,6 +195,7 @@ def nav():
   </div>
 </header>
 <div class="checker" aria-hidden="true"></div>
+<!-- Ad Updates slot (top leaderboard) --><div data-tops-updates data-placement="home" data-layout="leaderboard" style="max-width:1060px;margin:14px auto;padding:0 16px"></div>
 """
 
 def footer():
@@ -204,6 +205,8 @@ def footer():
         svc_links.append(" · ".join(f'<a href="/services/{s["slug"]}" style="display:inline;padding:0">{s["short"]}</a>' for s in g))
     svc_html = "<br>".join(svc_links)
     return f"""
+<!-- Ad Updates slot (in-content rectangle) --><div data-tops-updates data-placement="home" data-layout="medium-rectangle" style="margin:18px auto;padding:0 16px"></div>
+<!-- Ad Updates slot (footer stream) --><div data-tops-updates data-placement="footer" data-layout="footer-banner"></div>
 <div class="checker" aria-hidden="true"></div>
 <footer class="footer">
   <div class="wrap footer-in">
