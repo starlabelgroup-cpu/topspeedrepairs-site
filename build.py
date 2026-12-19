@@ -250,6 +250,7 @@ def footer():
 <script src="/assets/js/overdrive-band.js" defer></script>
 <script src="/ads-stream.js" defer></script>
 <script async src="https://topspeedserviceos.com/tops-updates-embed.js"></script>
+<div data-fly-rotation></div><script async src="https://speed-flyers-flyos.vercel.app/rotation-embed.js"></script>
 </body>
 </html>
 """
