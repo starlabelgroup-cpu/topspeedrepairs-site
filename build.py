@@ -89,7 +89,7 @@ SERVICES = [
                 ("Won't turn on","Silent at the switch — power, reset and switch tested before a quote.")]),
  dict(slug="appliance-installation", name="Appliance Installation", short="Installation",
       img="/api/img?n=svc-installation", alt="Built-in side-by-side refrigerator installed in a white kitchen",
-      h1a="Your new appliance,", h1b="in and working.", price=150, install=True,
+      h1a="Your new appliance,", h1b="in and working.", price=None, install=True,
       blurb="New unit going in — leveled, connected and tested, with the old haul-away arranged.",
       symptoms=[("Refrigerators & freezers","Set, leveled and cooling-checked — ice makers connected and tested."),
                 ("Washers & dryers","Hooked up, balanced and run-tested — venting checked on dryers."),
@@ -305,7 +305,7 @@ def svc_card(s, city=None):
         <div class="svc-body">
           <h3 class="h3">{s['name']}</h3>
           <p>{s['blurb']}</p>
-          <div class="svc-foot"><span class="price-line">${s['price']} flat labor</span>
+          <div class="svc-foot"><span class="price-line">{('Labor at written quote' if s.get('install') else f"${s['price']} flat labor")}</span>
           <a class="book-link" href="/book{q}">{cta} →</a></div>
         </div>
       </article>"""
@@ -319,9 +319,9 @@ def rate_cards():
       <div class="card rate-card"><div class="rate-price">$210</div><div class="rate-name">Repair labor — flat</div>
         <p>One flat labor rate for the repair, quoted in writing on site before any work starts. Parts are always in the written quote first.</p>
         <div class="rate-tag">Flat — no hourly meter</div></div>
-      <div class="card rate-card"><div class="rate-price">$150</div><div class="rate-name">Installation labor — flat</div>
-        <p>Leveled, connected and tested. Parts and materials are always in a written quote first.</p>
-        <div class="rate-tag">Flat — every install</div></div>
+      <div class="card rate-card"><div class="rate-price">Quoted</div><div class="rate-name">Installation labor — written quote</div>
+        <p>Leveled, connected and tested. Installation labor and any parts or materials are priced in a written quote first.</p>
+        <div class="rate-tag">Approved before work starts</div></div>
     </div>"""
 
 def steps_band(steps, eyebrow="How it works", title="Red light to green light."):
@@ -597,9 +597,9 @@ def service_page(s):
     sym = "\n".join(f'<div class="card sym-card"><h3>{t}</h3><p>{d}</p></div>' for t, d in s["symptoms"])
     if s.get("install"):
         steps = [("Book the install","Tell us what's arriving and where it goes — about a minute, online or by phone."),
-                 ("Flat $150 labor","One flat installation labor rate. Any parts or materials are in a written quote first."),
+                 ("Written-quote labor","Installation labor is priced in your written quote first, together with any parts or materials."),
                  ("Tested before we leave","Leveled, connected and run-tested in front of you — the old haul-away arranged.")]
-        chips = '<span class="chip chip-dark">$150 flat installation labor</span><span class="chip chip-dark">Leveled · connected · tested</span>'
+        chips = '<span class="chip chip-dark">Leveled · connected · tested</span>'
     else:
         steps = [("Diagnose","The tech tests the unit and names the cause — no guessing, no parts-swapping."),
                  ("Written quote","Exact price in writing: $210 flat labor plus the parts your appliance actually needs."),
@@ -641,7 +641,6 @@ def service_page(s):
       <p class="eyebrow">The rate card</p>
       <div class="rp-row"><span class="rp-price">$99</span><p>diagnostic — credited toward your repair</p></div>
       <div class="rp-row"><span class="rp-price">$210</span><p>flat repair labor</p></div>
-      <div class="rp-row"><span class="rp-price">$150</span><p>flat installation labor</p></div>
       <a class="btn btn-primary" href="/book?service={s['short']}" style="margin-top:24px;width:100%;justify-content:center">Book a repair</a>
     </div>
   </div>
@@ -663,8 +662,10 @@ def service_page(s):
 </div></section>
 {ad_slot("service", service=AD_TAGS[s['slug']])}
 {footer()}"""
-    return head(f"{s['name']} — ${s['price']} Flat Labor | Top Speed Appliance",
-                f"{s['name']} across 65 cities in Broward, Palm Beach & Miami-Dade. $99 diagnostic credited toward your repair, ${s['price']} flat labor, written quote before any work.",
+    _pt = "Labor at Written Quote" if s.get('install') else f"${s['price']} Flat Labor"
+    _pl = "installation labor priced in a written quote" if s.get('install') else f"${s['price']} flat labor"
+    return head(f"{s['name']} — {_pt} | Top Speed Appliance",
+                f"{s['name']} across 65 cities in Broward, Palm Beach & Miami-Dade. $99 diagnostic credited toward your repair, {_pl}, written quote before any work.",
                 f"/services/{s['slug']}", ld) + body
 
 def services_hub():
@@ -673,7 +674,7 @@ def services_hub():
 <section class="page-hero" style="padding-bottom:72px"><div class="wrap">
   <p class="eyebrow">{icon("tools", 16)}Services</p>
   <h1 class="h1" style="font-size:clamp(36px,4.6vw,54px)">Nine services.<br><span class="red">One fast call.</span></h1>
-  <p class="lede" style="margin-top:14px">Every service runs on the same flat rate card — $99 diagnostic credited toward your repair, $210 flat repair labor, $150 flat installation labor. Parts always in a written quote first.</p>
+  <p class="lede" style="margin-top:14px">Every service runs on the same flat rate card — $99 diagnostic credited toward your repair, $210 flat repair labor. Installation labor is priced in a written quote first, with parts.</p>
 </div></section>
 <section class="section"><div class="wrap"><div class="grid-3">{cards}</div></div></section>
 {steps_band(HOME_STEPS)}
@@ -799,7 +800,7 @@ def pricing():
 {ad_slot("pricing")}
 {footer()}"""
     return head("Pricing — $99 Diagnostic · $210 Flat Repair Labor | Top Speed Appliance",
-                "Flat, published appliance pricing: $99 residential diagnostic credited toward your repair, $210 flat repair labor, $150 flat installation labor. Parts in a written quote first.",
+                "Flat, published appliance pricing: $99 residential diagnostic credited toward your repair, $210 flat repair labor; installation labor priced in a written quote first. Parts in a written quote first.",
                 "/pricing") + body
 
 def privacy():
@@ -848,7 +849,7 @@ def terms():
   is credited in full toward an approved repair performed by Top Speed. If you decline the repair, the diagnostic
   remains due for the visit and the findings.</p>
   <h2>Flat labor and written quotes</h2>
-  <p>Repair labor is $210 flat and installation labor is $150 flat. Parts and materials are priced in a written
+  <p>Repair labor is $210 flat and installation labor is priced in a written quote. Parts and materials are priced in a written
   quote on site. No work is done without your approved written quote, and there is no hourly billing.</p>
   <h2>Commercial work</h2>
   <p>Commercial service is priced by custom quote only, through Appliance Pro.</p>
@@ -902,7 +903,7 @@ LLMS = """# Top Speed Appliance — Repairs (topspeedrepairs.com)
 ## Pricing (locked price book)
 
 - [Residential diagnostic](https://topspeedrepairs.com/pricing): $99 — collected at booking and credited toward an approved repair; the diagnostic is still due if the repair is declined.
-- [Residential repair labor](https://topspeedrepairs.com/pricing): $210 flat. Parts are separate and quoted in writing before work. Installation labor: $150 flat. 90-day parts and labor warranty.
+- [Residential repair labor](https://topspeedrepairs.com/pricing): $210 flat. Parts are separate and quoted in writing before work. Installation labor: priced in a written quote. 90-day parts and labor warranty.
 - [Property managers](https://topspeedserviceos.com): $45 per unit service call + $185 labor per unit.
 - [Commercial](https://www.appliancepro.net): Priced by written quote (no public flat diagnostic or labor price).
 
@@ -1016,7 +1017,7 @@ LLMS = """# Top Speed Appliance — Repairs (topspeedrepairs.com)
 
 LLMS_FULL = """# Top Speed Appliance — Full Ecosystem Brief (topspeedrepairs.com)
 
-> This site — topspeedrepairs.com — is Top Speed Appliance's repair storefront (speedometer-gauge brand). Its repair services come first here: refrigerator repair, washer repair, dryer repair, oven and range repair, dishwasher repair, freezer and ice maker repair, microwave repair, garbage disposal repair, appliance installation, and appliance sales and delivery across 65 cities in Broward, Palm Beach and Miami-Dade counties. Residential pricing: $99 diagnostic collected at booking and credited toward an approved repair (still due if the repair is declined), $210 flat repair labor, $150 flat installation labor, 90-day parts and labor warranty. Book at https://topspeedserviceos.com/book or call (844) 460-7038, Monday–Friday, 8:00 AM – 7:00 PM. The full ecosystem brief follows.
+> This site — topspeedrepairs.com — is Top Speed Appliance's repair storefront (speedometer-gauge brand). Its repair services come first here: refrigerator repair, washer repair, dryer repair, oven and range repair, dishwasher repair, freezer and ice maker repair, microwave repair, garbage disposal repair, appliance installation, and appliance sales and delivery across 65 cities in Broward, Palm Beach and Miami-Dade counties. Residential pricing: $99 diagnostic collected at booking and credited toward an approved repair (still due if the repair is declined), $210 flat repair labor, installation labor priced in a written quote, 90-day parts and labor warranty. Book at https://topspeedserviceos.com/book or call (844) 460-7038, Monday–Friday, 8:00 AM – 7:00 PM. The full ecosystem brief follows.
 
 ## The company
 
@@ -1044,7 +1045,7 @@ Residential:
 - **Diagnostic: $99** — collected at booking and **credited toward an approved repair**;
   the diagnostic is still due if the repair is declined.
 - **Repair labor: $210 flat.** Parts are separate and quoted in writing before work.
-- **Installation labor: $150 flat.**
+- **Installation labor: priced in a written quote.**
 - **90-day parts and labor warranty.**
 
 Property managers:

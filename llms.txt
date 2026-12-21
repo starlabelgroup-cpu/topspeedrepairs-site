@@ -20,7 +20,7 @@
 ## Pricing (locked price book)
 
 - [Residential diagnostic](https://topspeedrepairs.com/pricing): $99 — collected at booking and credited toward an approved repair; the diagnostic is still due if the repair is declined.
-- [Residential repair labor](https://topspeedrepairs.com/pricing): $210 flat. Parts are separate and quoted in writing before work. Installation labor: $150 flat. 90-day parts and labor warranty.
+- [Residential repair labor](https://topspeedrepairs.com/pricing): $210 flat. Parts are separate and quoted in writing before work. Installation labor: priced in a written quote. 90-day parts and labor warranty.
 - [Property managers](https://topspeedserviceos.com): $45 per unit service call + $185 labor per unit.
 - [Commercial](https://www.appliancepro.net): Priced by written quote (no public flat diagnostic or labor price).
 
